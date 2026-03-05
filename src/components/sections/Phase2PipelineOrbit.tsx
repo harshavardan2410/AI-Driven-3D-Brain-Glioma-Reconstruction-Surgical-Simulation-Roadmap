@@ -233,6 +233,9 @@ export function Phase2PipelineOrbit() {
               <div
                 key={stage.id}
                 ref={setStepRef(index)}
+                data-roadmap-step={index + 9}
+                data-roadmap-label={stage.shortTitle}
+                data-roadmap-phase="2"
                 className="min-h-screen flex items-center px-4 md:px-8 lg:px-12 snap-center relative"
               >
                 {/* ---- Vertical timeline connector ---- */}

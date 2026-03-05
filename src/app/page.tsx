@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { PipelineOrbit } from '@/components/sections/PipelineOrbit';
 import { Phase2PipelineOrbit } from '@/components/sections/Phase2PipelineOrbit';
 import { FlowchartOverview } from '@/components/sections/FlowchartOverview';
+import { StepNavigator } from '@/components/ui/StepNavigator';
 
 // Dynamic import for 3D brain (no SSR)
 const HeroBrainCanvas = dynamic(
@@ -234,6 +235,9 @@ export default function Home() {
         {/* ===== FLOWCHART OVERVIEW ===== */}
         <FlowchartOverview />
       </main>
+
+      {/* Fixed bottom step navigation */}
+      <StepNavigator />
     </div>
   );
 }

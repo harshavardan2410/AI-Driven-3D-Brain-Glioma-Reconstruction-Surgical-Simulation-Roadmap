@@ -89,7 +89,7 @@ export const FlowchartOverview = memo(function FlowchartOverview() {
   const maxSteps = Math.max(phase1Steps.length, phase2Steps.length);
 
   return (
-    <section className="relative py-24 px-4" id="flowchart-overview">
+    <section className="relative py-24 px-4" id="flowchart-overview" data-roadmap-step="19" data-roadmap-label="Flowchart" data-roadmap-phase="overview">
       {/* Section header */}
       <motion.div
         className="text-center mb-14"
