@@ -114,7 +114,7 @@ export const FlowchartOverview = memo(function FlowchartOverview() {
           <span className="text-white"> Pipeline Flow</span>
         </h2>
         <p className="text-gray-500 text-lg max-w-2xl mx-auto">
-          End-to-end architecture from MRI acquisition to surgical simulation.
+          End-to-end architecture from MRI acquisition to 3-DOF manipulator surgical simulation.
         </p>
       </motion.div>
 
@@ -229,7 +229,7 @@ export const FlowchartOverview = memo(function FlowchartOverview() {
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-purple-500/25 bg-purple-500/[0.06]">
                 <div className="w-1.5 h-1.5 rounded-full bg-purple-400 animate-pulse" />
                 <span className="text-[11px] font-mono text-purple-400 uppercase tracking-[0.2em] font-bold">
-                  Phase 2 — Surgical Simulation
+                  Phase 2 — 3-DOF Manipulator Simulation
                 </span>
               </div>
             </motion.div>

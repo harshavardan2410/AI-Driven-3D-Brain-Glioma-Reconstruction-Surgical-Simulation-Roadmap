@@ -56,9 +56,17 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           >
-            <span className="heading-gradient">AI-Driven 3D Brain Glioma</span>
+            <span className="heading-gradient">3D Brain Glioma</span>
             <br />
-            <span className="text-white/90">Reconstruction &amp; Surgical Simulation</span>
+            <span className="heading-gradient">Segmentation </span>
+            <span className="text-white">using </span>
+            <span className="heading-gradient">nnU-Net v2</span>
+            <br />
+            <span className="text-white">&</span>
+            {' '}
+            <span className="heading-gradient">3-DOF Manipulator</span>
+            <br />
+            <span className="heading-gradient">Surgical Simulation</span>
           </motion.h1>
 
           {/* Subtitle */}
@@ -68,7 +76,7 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.7, duration: 0.7 }}
           >
-            Automated brain tumor segmentation, 3D reconstruction, volume analysis, and surgical simulation —
+            nnU-Net v2 brain glioma segmentation, 3D reconstruction, volume analysis & 3-DOF manipulator surgical simulation —
             <br className="hidden md:block" />
             from MRI acquisition to clinical simulation support.
           </motion.p>
@@ -159,7 +167,7 @@ export default function Home() {
                 </div>
                 <div>
                   <div className="text-purple-400 font-semibold text-lg">Phase 2</div>
-                  <div className="text-gray-400 text-xs font-mono uppercase tracking-wider">Surgical Simulation</div>
+                  <div className="text-gray-400 text-xs font-mono uppercase tracking-wider">3-DOF Manipulator Simulation</div>
                 </div>
                 <span className="ml-auto px-2.5 py-1 rounded-full bg-purple-500/15 border border-purple-500/20 text-purple-300 text-[10px] font-semibold uppercase tracking-wider">Active</span>
               </div>
@@ -167,7 +175,7 @@ export default function Home() {
                 Robotic surgical simulation using the reconstructed tumor model with real-time manipulator control.
               </p>
               <div className="grid grid-cols-2 gap-2">
-                {['4-DOF Manipulator', 'Serial Communication', 'Blender Integration', 'Tumor Cutting Sim'].map((item) => (
+                {['3-DOF Manipulator', 'Serial Communication', 'Blender Integration', 'Tumor Cutting Sim'].map((item) => (
                   <div key={item} className="flex items-center gap-2">
                     <div className="w-1.5 h-1.5 rounded-full bg-purple-400/60" />
                     <span className="text-gray-300 text-xs">{item}</span>
@@ -223,7 +231,7 @@ export default function Home() {
         <div className="text-center pb-2">
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-purple-500/20 bg-purple-500/[0.04]">
             <div className="w-1.5 h-1.5 rounded-full bg-purple-400 animate-pulse" />
-            <span className="text-xs font-mono text-purple-400/80 uppercase tracking-wider">Phase 2 — Surgical Simulation</span>
+            <span className="text-xs font-mono text-purple-400/80 uppercase tracking-wider">Phase 2 — 3-DOF Manipulator Simulation</span>
           </span>
         </div>
 

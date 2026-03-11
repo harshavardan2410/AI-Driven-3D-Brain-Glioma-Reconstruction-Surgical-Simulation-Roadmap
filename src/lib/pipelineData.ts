@@ -6,14 +6,14 @@ export const pipelineStages: PipelineStage[] = [
   {
     id: 'hero',
     number: 0,
-    title: 'AI-Driven 3D Brain Glioma Reconstruction & Surgical Simulation',
+    title: '3D Brain Glioma Segmentation using nnU-Net v2 & 3-DOF Manipulator Surgical Simulation',
     shortTitle: 'Overview',
-    description: 'An AI-powered pipeline for automated brain tumor analysis and surgical planning.',
+    description: 'An AI-powered pipeline for brain glioma segmentation using nnU-Net v2 & 3-DOF manipulator surgical simulation.',
     bulletPoints: [
-      'Automated tumor segmentation',
+      'nnU-Net v2 tumor segmentation',
       '3D reconstruction from MRI',
       'Volume quantification',
-      'Surgical simulation (Phase 2)'
+      '3-DOF manipulator surgical simulation (Phase 2)'
     ],
     phase: 1,
     icon: '🧠',
@@ -56,12 +56,13 @@ export const pipelineStages: PipelineStage[] = [
     number: 3,
     title: 'Preprocessing',
     shortTitle: 'Preprocessing',
-    description: 'Data preparation using nnUNetv2 pipeline for optimal model performance.',
+    description: 'MRI normalization & skull stripping (HD-BET) to remove non-brain tissues, followed by nnUNetv2 data preparation for optimal model performance.',
     bulletPoints: [
+      'HD-BET skull stripping',
+      'Intensity normalization',
       'Dataset fingerprinting',
       'Resampling to uniform spacing',
       'Brain region cropping',
-      'Intensity normalization',
       'Patch extraction'
     ],
     phase: 1,
@@ -190,7 +191,7 @@ export const phase2Stages: PipelineStage[] = [
     number: 2,
     title: 'Load Model into Blender',
     shortTitle: 'Blender Scene',
-    description: 'Import the 3D brain model into Blender to set up the surgical simulation scene.',
+    description: 'Import the 3D brain model into Blender to set up the 3-DOF manipulator surgical simulation scene.',
     bulletPoints: [
       'Blender 3D environment',
       'Surgical scene setup',
@@ -204,14 +205,13 @@ export const phase2Stages: PipelineStage[] = [
   {
     id: 'p2-manipulator',
     number: 3,
-    title: '4-DOF Surgical Manipulator',
+    title: '3-DOF Surgical Manipulator',
     shortTitle: 'Manipulator',
-    description: 'A 4-degree-of-freedom robotic arm designed for precise surgical tool control.',
+    description: 'A 3-degree-of-freedom manipulator designed for precise surgical tool control across X, Y & Z rotations.',
     bulletPoints: [
-      'DOF 1 — Base rotation',
-      'DOF 2 — Arm joint',
-      'DOF 3 — Extension arm',
-      'DOF 4 — Knife tool'
+      'DOF 1 — Base rotation (X-axis)',
+      'DOF 2 — Arm joint (Y-axis)',
+      'DOF 3 — Knife rotation (Z-axis)'
     ],
     phase: 2,
     icon: 'robot-arm',
@@ -341,7 +341,7 @@ export const combinedFlowchartNodes = [
   // Phase 2
   { id: 'export-model', label: 'Export 3D Brain Model', phase: 2 as const },
   { id: 'load-blender', label: 'Load Model in Blender', phase: 2 as const },
-  { id: 'manipulator', label: '4-DOF Surgical Manipulator', phase: 2 as const },
+  { id: 'manipulator', label: '3-DOF Surgical Manipulator', phase: 2 as const },
   { id: 'encoder-data', label: 'Encoder Data Acquisition', phase: 2 as const },
   { id: 'mcu-processing', label: 'Microcontroller Processing', phase: 2 as const },
   { id: 'blendxserial', label: 'BlendXSerial Communication', phase: 2 as const },

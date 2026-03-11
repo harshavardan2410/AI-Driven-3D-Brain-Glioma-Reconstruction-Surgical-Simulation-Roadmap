@@ -1,6 +1,6 @@
-# AI-Driven 3D Brain Glioma Reconstruction & Surgical Simulation
+# 3D Brain Glioma Segmentation using nnU-Net v2 & 3-DOF Manipulator Surgical Simulation
 
-An interactive visualization website showcasing an AI-powered pipeline for brain tumor analysis.
+An interactive visualization website showcasing an AI-powered pipeline for brain glioma segmentation & robotic surgical simulation.
 
 ## 🧠 Overview
 

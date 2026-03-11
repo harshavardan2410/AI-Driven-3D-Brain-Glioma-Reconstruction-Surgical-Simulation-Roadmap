@@ -37,19 +37,23 @@ export function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
           >
-            <span className="heading-gradient">AI-Driven 3D Brain</span>
+            <span className="heading-gradient">3D Brain Glioma</span>
             <br />
-            <span className="text-white">Glioma Reconstruction</span>
+            <span className="heading-gradient">Segmentation </span>
+            <span className="text-white">using </span>
+            <span className="heading-gradient">nnU-Net v2</span>
           </motion.h1>
 
           {/* Subtitle */}
           <motion.p
-            className="text-xl md:text-2xl text-gray-400 mb-8"
+            className="text-xl md:text-2xl mb-8 leading-relaxed"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.5 }}
           >
-            & Surgical Simulation Pipeline
+            <span className="text-white font-bold">&</span>{' '}
+            <span className="heading-gradient font-semibold">3-DOF Manipulator</span>{' '}
+            <span className="heading-gradient font-semibold">Surgical Simulation</span>
           </motion.p>
 
           {/* Description */}
@@ -89,7 +93,7 @@ export function HeroSection() {
             </div>
             <div className="flex items-center gap-2">
               <div className="w-3 h-3 rounded-full bg-purple-400 opacity-50"></div>
-              <span className="text-sm text-gray-500">Phase 2: Surgical Simulation (Coming Soon)</span>
+              <span className="text-sm text-gray-500">Phase 2: 3-DOF Manipulator Simulation (Coming Soon)</span>
             </div>
           </motion.div>
         </motion.div>

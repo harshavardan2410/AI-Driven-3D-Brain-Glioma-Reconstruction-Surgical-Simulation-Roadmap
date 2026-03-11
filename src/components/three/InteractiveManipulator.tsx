@@ -46,7 +46,7 @@ function mechanicalCycle(
 }
 
 /**
- * Phase 2 — 4-DOF Surgical Manipulator wireframe + Blender screen visualization
+ * Phase 2 — 3-DOF Surgical Manipulator wireframe + Blender screen visualization
  *
  * Professional crane-like arm with mechanical joint motions.
  * DOF 1: Base rotation (turret)
@@ -536,7 +536,7 @@ export const InteractiveManipulator = memo(function InteractiveManipulator({ act
         </mesh>
       </group>
 
-      {/* ===== 4-DOF CRANE ARM (right side) ===== */}
+      {/* ===== 3-DOF CRANE ARM (right side) ===== */}
       {/* DOF 1: Base turret rotation */}
       <group ref={baseRef} position={[1.3, -0.8, 0]}>
         {/* Ground plate */}

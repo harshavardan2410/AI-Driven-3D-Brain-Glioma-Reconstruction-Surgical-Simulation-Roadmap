@@ -14,9 +14,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AI-Driven 3D Brain Glioma Reconstruction",
-  description: "An AI-powered pipeline for automated brain tumor analysis, 3D reconstruction, and surgical simulation.",
-  keywords: ["brain tumor", "glioma", "AI", "medical imaging", "3D reconstruction", "segmentation"],
+  title: "3D Brain Glioma Segmentation using nnU-Net v2 & 3-DOF Manipulator Surgical Simulation",
+  description: "An AI-powered pipeline for brain glioma segmentation using nnU-Net v2, 3D reconstruction & 3-DOF manipulator surgical simulation.",
+  keywords: ["brain tumor", "glioma", "nnU-Net v2", "AI", "medical imaging", "3D reconstruction", "segmentation", "robotic arm", "surgical simulation"],
 };
 
 export default function RootLayout({

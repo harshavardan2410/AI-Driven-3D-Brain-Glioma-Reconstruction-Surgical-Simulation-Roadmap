@@ -1,8 +1,8 @@
 // ===== Application Constants =====
 
 export const APP_CONFIG = {
-  title: 'AI-Driven 3D Brain Glioma Reconstruction',
-  subtitle: 'Surgical Simulation Pipeline',
+  title: '3D Brain Glioma Segmentation using nnU-Net v2',
+  subtitle: '& 3-DOF Manipulator Surgical Simulation',
   version: '1.0.0',
   author: 'Brain Tumor Research Team'
 };

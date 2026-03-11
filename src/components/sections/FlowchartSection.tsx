@@ -58,7 +58,7 @@ export function FlowchartSection() {
           viewport={{ once: true }}
           transition={{ delay: 0.7 }}
         >
-          <p>AI-Driven 3D Brain Glioma Reconstruction & Surgical Simulation</p>
+          <p>3D Brain Glioma Segmentation using nnU-Net v2 & 3-DOF Manipulator Surgical Simulation</p>
           <p className="mt-1">Phase 1 Complete • Phase 2 Coming Soon</p>
         </motion.div>
       </div>

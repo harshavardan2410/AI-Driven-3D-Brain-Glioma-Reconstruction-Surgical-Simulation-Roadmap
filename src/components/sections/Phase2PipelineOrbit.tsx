@@ -67,7 +67,7 @@ const colorMap = {
 const manipulatorStateLabels: Record<number, string> = {
   0: 'Exporting 3D brain mesh...',
   1: 'Loading model into Blender...',
-  2: 'Assembling 4-DOF manipulator...',
+  2: 'Assembling 3-DOF manipulator...',
   3: 'Reading encoder joint angles...',
   4: 'Processing microcontroller data...',
   5: 'Serial communication active...',
@@ -143,7 +143,7 @@ export function Phase2PipelineOrbit() {
         >
           <div className="w-1.5 h-1.5 rounded-full bg-purple-400 animate-pulse" />
           <span className="text-xs font-mono text-gray-400 uppercase tracking-wider">
-            Surgical Simulation Pipeline
+            3-DOF Manipulator Simulation Pipeline
           </span>
         </motion.div>
         <motion.h2
@@ -431,7 +431,7 @@ export function Phase2PipelineOrbit() {
                             <p className="text-gray-400 text-sm leading-relaxed mb-4">
                               {stage.description}
                             </p>
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <div className={`grid gap-2 ${stage.bulletPoints.length <= 3 ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2'}`}>
                               {stage.bulletPoints.map((point, i) => (
                                 <motion.div
                                   key={i}

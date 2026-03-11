@@ -9,11 +9,12 @@ export function PreprocessingSection() {
   const stage = pipelineStages[3];
 
   const steps = [
-    { icon: '🔍', name: 'Dataset Fingerprinting', desc: 'Analyze data characteristics' },
-    { icon: '📐', name: 'Resampling', desc: 'Uniform voxel spacing' },
-    { icon: '✂️', name: 'Cropping', desc: 'Extract brain region' },
-    { icon: '⚖️', name: 'Intensity Normalization', desc: 'Standardize intensity values' },
-    { icon: '🧩', name: 'Patch Extraction', desc: 'Create training patches' }
+    { icon: '🧠', name: 'HD-BET Skull Stripping', desc: 'Deep learning brain extraction to remove skull, scalp & dura' },
+    { icon: '⚖️', name: 'Intensity Normalization', desc: 'Standardize MRI intensity values across modalities' },
+    { icon: '🔍', name: 'Dataset Fingerprinting', desc: 'Analyze data characteristics for nnUNetv2' },
+    { icon: '📐', name: 'Resampling', desc: 'Uniform voxel spacing across all scans' },
+    { icon: '✂️', name: 'Brain Region Cropping', desc: 'Remove background & isolate brain volume' },
+    { icon: '🧩', name: 'Patch Extraction', desc: 'Create training patches for segmentation' }
   ];
 
   return (
@@ -44,13 +45,24 @@ export function PreprocessingSection() {
             </p>
 
             {/* nnUNet badge */}
-            <GlassCard className="p-3 inline-flex items-center gap-3 mb-8">
+            <GlassCard className="p-3 inline-flex items-center gap-3 mb-4">
               <div className="w-8 h-8 rounded-full bg-purple-500/20 flex items-center justify-center">
                 <span className="text-purple-400 text-xs font-bold">nn</span>
               </div>
               <div>
                 <p className="text-white font-medium text-sm">nnUNetv2 Pipeline</p>
                 <p className="text-gray-400 text-xs">State-of-the-art preprocessing</p>
+              </div>
+            </GlassCard>
+
+            {/* HD-BET badge */}
+            <GlassCard className="p-3 inline-flex items-center gap-3 mb-8 ml-2">
+              <div className="w-8 h-8 rounded-full bg-cyan-500/20 flex items-center justify-center">
+                <span className="text-cyan-400 text-xs font-bold">HD</span>
+              </div>
+              <div>
+                <p className="text-white font-medium text-sm">HD-BET</p>
+                <p className="text-gray-400 text-xs">DL-based brain extraction tool</p>
               </div>
             </GlassCard>
           </motion.div>
