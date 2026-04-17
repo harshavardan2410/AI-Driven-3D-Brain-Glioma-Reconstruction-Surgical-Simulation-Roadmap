@@ -23,7 +23,7 @@ export function Header() {
           </div>
           <div className="hidden md:block">
             <div className="text-white font-semibold text-sm">Brain Glioma</div>
-            <div className="text-gray-400 text-xs">nnU-Net v2 Pipeline</div>
+            <div className="text-gray-400 text-xs">nnUNetv2 ResEnc Pipeline</div>
           </div>
         </div>
 

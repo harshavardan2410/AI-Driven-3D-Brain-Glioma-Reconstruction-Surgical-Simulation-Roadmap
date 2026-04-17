@@ -21,11 +21,10 @@ export function FlowchartSection() {
             <span className="heading-gradient">Complete Pipeline Overview</span>
           </h2>
           <p className="text-gray-400">
-            A summary of the entire AI-driven brain tumor analysis pipeline
+            A summary of the full AI-to-simulation workflow
           </p>
         </motion.div>
 
-        {/* Flowchart */}
         <motion.div
           id="export-container"
           className="relative"
@@ -39,7 +38,6 @@ export function FlowchartSection() {
           </GlassCard>
         </motion.div>
 
-        {/* Export Buttons */}
         <motion.div
           className="mt-8 flex justify-center"
           initial={{ opacity: 0 }}
@@ -50,7 +48,6 @@ export function FlowchartSection() {
           <ExportButtons targetElementId="export-container" />
         </motion.div>
 
-        {/* Footer info */}
         <motion.div
           className="mt-12 text-center text-gray-500 text-sm"
           initial={{ opacity: 0 }}
@@ -58,8 +55,8 @@ export function FlowchartSection() {
           viewport={{ once: true }}
           transition={{ delay: 0.7 }}
         >
-          <p>3D Brain Glioma Segmentation using nnU-Net v2 & 3-DOF Manipulator Surgical Simulation</p>
-          <p className="mt-1">Phase 1 Complete • Phase 2 Coming Soon</p>
+          <p>3D Brain Glioma Segmentation using nnUNetv2 ResEnc & Exoskeleton-Driven Surgical Simulation</p>
+          <p className="mt-1">Phase 1 Complete • Phase 2 Reengineered</p>
         </motion.div>
       </div>
     </section>

@@ -1,6 +1,6 @@
-# 3D Brain Glioma Segmentation using nnU-Net v2 & 3-DOF Manipulator Surgical Simulation
+# 3D Brain Glioma Segmentation using nnUNetv2 ResEnc & Exoskeleton-Driven Surgical Simulation
 
-An interactive visualization website showcasing an AI-powered pipeline for brain glioma segmentation & robotic surgical simulation.
+An interactive visualization website showcasing an AI-powered pipeline for brain glioma segmentation & exoskeleton-driven surgical simulation.
 
 ## 🧠 Overview
 
@@ -45,7 +45,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 # Build for production
 npm run build
 
-# Start production server
+# Serve static export from /out
 npm start
 ```
 
@@ -75,7 +75,7 @@ src/
 1. **Clinical Problem** - Manual MRI analysis challenges
 2. **MRI Acquisition** - Multi-modal input (T1, T1CE, T2, FLAIR)
 3. **Preprocessing** - nnUNetv2 pipeline
-4. **Model Training** - 3D U-Net with Dice + CE loss
+4. **Model Training** - nnUNetv2 ResEnc with Dice + CE loss
 5. **Model Inference** - Ensembling + TTA
 6. **Tumor Segmentation** - ET, TC, WT regions
 7. **3D Reconstruction** - Marching cubes mesh generation
@@ -172,5 +172,5 @@ This project is for research and educational purposes.
 ## 🙏 Acknowledgments
 
 - nnU-Net for preprocessing pipeline inspiration
-- BraTS Challenge for domain context
+- BraTS 2024 Challenge for domain context
 - Three.js community for 3D visualization patterns

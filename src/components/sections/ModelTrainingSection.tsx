@@ -9,9 +9,9 @@ export function ModelTrainingSection() {
   const stage = pipelineStages[4];
 
   const architectureFeatures = [
-    { label: '3D U-Net', desc: 'Encoder-decoder with skip connections' },
-    { label: 'Multi-scale', desc: 'Captures features at different resolutions' },
-    { label: 'Residual Blocks', desc: 'Deep network with gradient flow' }
+    { label: 'nnUNetv2 ResEnc', desc: 'Residual encoder-decoder with automated planning' },
+    { label: 'BraTS 2024', desc: 'Training protocol aligned to current benchmark split' },
+    { label: 'Multi-scale', desc: 'Captures features at different resolutions' }
   ];
 
   const lossComponents = [

@@ -41,7 +41,7 @@ export function HeroSection() {
             <br />
             <span className="heading-gradient">Segmentation </span>
             <span className="text-white">using </span>
-            <span className="heading-gradient">nnU-Net v2</span>
+            <span className="heading-gradient">nnUNetv2 ResEnc</span>
           </motion.h1>
 
           {/* Subtitle */}
@@ -52,7 +52,7 @@ export function HeroSection() {
             transition={{ delay: 0.5 }}
           >
             <span className="text-white font-bold">&</span>{' '}
-            <span className="heading-gradient font-semibold">3-DOF Manipulator</span>{' '}
+            <span className="heading-gradient font-semibold">Exoskeleton Runtime</span>{' '}
             <span className="heading-gradient font-semibold">Surgical Simulation</span>
           </motion.p>
 
@@ -93,7 +93,7 @@ export function HeroSection() {
             </div>
             <div className="flex items-center gap-2">
               <div className="w-3 h-3 rounded-full bg-purple-400 opacity-50"></div>
-              <span className="text-sm text-gray-500">Phase 2: 3-DOF Manipulator Simulation (Coming Soon)</span>
+              <span className="text-sm text-gray-500">Phase 2: Exoskeleton Surgical Simulation</span>
             </div>
           </motion.div>
         </motion.div>

@@ -68,7 +68,7 @@ const brainStateLabels: Record<number, string> = {
   0: 'Brain scanning initiated...',
   1: 'Acquiring multi-modal MRI data...',
   2: 'Preprocessing & normalization...',
-  3: 'Training 3D U-Net model...',
+  3: 'Training nnUNetv2 ResEnc model...',
   4: 'Running model inference...',
   5: 'Segmenting tumor regions...',
   6: 'Reconstructing 3D tumor mesh...',

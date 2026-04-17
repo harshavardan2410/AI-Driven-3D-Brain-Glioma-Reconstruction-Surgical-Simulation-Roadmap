@@ -154,8 +154,8 @@ export function ClinicalOutputSection() {
           <GlassCard className="p-4 inline-flex items-center gap-4 opacity-60 hover:opacity-100 transition-opacity">
             <span className="text-2xl">🔮</span>
             <div className="text-left">
-              <p className="text-white font-medium">Phase 2: 3-DOF Manipulator Surgical Simulation</p>
-              <p className="text-gray-400 text-sm">Coming soon — Simulate surgical approaches with robotic arm</p>
+              <p className="text-white font-medium">Phase 2: Exoskeleton Hand Surgical Simulation</p>
+              <p className="text-gray-400 text-sm">Coming soon — Simulate surgical approaches with a 5-finger exoskeleton hand</p>
             </div>
             <div className="px-2 py-1 rounded bg-purple-500/20 text-purple-400 text-xs">
               Coming Soon

@@ -6,14 +6,14 @@ export const pipelineStages: PipelineStage[] = [
   {
     id: 'hero',
     number: 0,
-    title: '3D Brain Glioma Segmentation using nnU-Net v2 & 3-DOF Manipulator Surgical Simulation',
+    title: '3D Brain Glioma Segmentation using nnUNetv2 ResEnc & Exoskeleton-Driven Surgical Simulation',
     shortTitle: 'Overview',
-    description: 'An AI-powered pipeline for brain glioma segmentation using nnU-Net v2 & 3-DOF manipulator surgical simulation.',
+    description: 'An AI-powered pipeline for brain glioma segmentation using nnUNetv2 ResEnc trained on BraTS 2024 data and real-time exoskeleton-driven surgical simulation.',
     bulletPoints: [
-      'nnU-Net v2 tumor segmentation',
+      'nnUNetv2 ResEnc tumor segmentation',
       '3D reconstruction from MRI',
       'Volume quantification',
-      '3-DOF manipulator surgical simulation (Phase 2)'
+      'Exoskeleton-driven surgical simulation (Phase 2)'
     ],
     phase: 1,
     icon: '🧠',
@@ -74,9 +74,9 @@ export const pipelineStages: PipelineStage[] = [
     number: 4,
     title: 'Model Training',
     shortTitle: 'Training',
-    description: '3D U-Net architecture trained with state-of-the-art techniques.',
+    description: 'nnUNetv2 ResEnc architecture trained with state-of-the-art techniques on BraTS 2024.',
     bulletPoints: [
-      '3D U-Net architecture',
+      'nnUNetv2 ResEnc architecture',
       'Dice + Cross Entropy loss',
       '5-fold cross validation',
       'Data augmentation'
@@ -171,163 +171,164 @@ export const pipelineStages: PipelineStage[] = [
 
 export const phase2Stages: PipelineStage[] = [
   {
-    id: 'p2-export-mesh',
+    id: 'p2-scene-init',
     number: 1,
-    title: 'Export 3D Brain + Tumor Mesh',
-    shortTitle: 'Export Mesh',
-    description: 'Export the reconstructed 3D brain and tumor model in standard mesh formats for simulation.',
+    title: 'Unity Scene Initialization',
+    shortTitle: 'Scene Init',
+    description: 'Initialize the surgical scene in Unity using the locked Phase 1 outputs: brain mesh, tumor mesh, tumor boundaries, voxel spacing, and the shared spatial coordinate system.',
     bulletPoints: [
-      'STL mesh export',
-      'OBJ format support',
-      'GLB/glTF export',
-      'Preserves tumor boundaries'
+      'Brain mesh ingestion',
+      'Tumor mesh ingestion',
+      'Tumor boundary overlays',
+      'Voxel spacing preserved'
     ],
     phase: 2,
-    icon: 'export',
+    icon: 'scene',
     color: 'cyan'
   },
   {
-    id: 'p2-load-blender',
+    id: 'p2-python-bridge',
     number: 2,
-    title: 'Load Model into Blender',
-    shortTitle: 'Blender Scene',
-    description: 'Import the 3D brain model into Blender to set up the 3-DOF manipulator surgical simulation scene.',
+    title: 'Python Tracking System (Dual Mode)',
+    shortTitle: 'Tracking',
+    description: 'A Python bridge runs two input modes: Surgical Mode uses ArUco plus Xsens, while Control Mode uses MediaPipe Hands plus Xsens wrist orientation.',
     bulletPoints: [
-      'Blender 3D environment',
-      'Surgical scene setup',
-      'Material assignment',
-      'Collision mesh generation'
+      'Webcam marker detection',
+      'MediaPipe hand tracking',
+      'Xsens MTi-630 stream',
+      'Seamless mode switching'
     ],
     phase: 2,
-    icon: 'blender',
+    icon: 'tracking',
     color: 'cyan'
   },
   {
-    id: 'p2-manipulator',
+    id: 'p2-sensor-fusion',
     number: 3,
-    title: '3-DOF Surgical Manipulator',
-    shortTitle: 'Manipulator',
-    description: 'A 3-degree-of-freedom manipulator designed for precise surgical tool control across X, Y & Z rotations.',
+    title: 'Sensor Fusion + Pose Estimation',
+    shortTitle: 'Fusion',
+    description: 'A delayed-state EKF fuses ArUco position with high-rate Xsens motion for surgical mode, while localized Kalman filters stabilize thumb and index keypoints in control mode.',
     bulletPoints: [
-      'DOF 1 — Base rotation (X-axis)',
-      'DOF 2 — Arm joint (Y-axis)',
-      'DOF 3 — Knife rotation (Z-axis)'
+      'Delayed-state EKF',
+      '6DoF drift correction',
+      'Localized finger filtering',
+      'Stable pose continuity'
     ],
     phase: 2,
-    icon: 'robot-arm',
+    icon: 'fusion',
     color: 'purple'
   },
   {
-    id: 'p2-encoders',
+    id: 'p2-udp-stream',
     number: 4,
-    title: 'Rotary Encoders Measure Joint Angles',
-    shortTitle: 'Encoders',
-    description: 'High-precision rotary encoders capture real-time joint angle data from each DOF.',
+    title: 'UDP Streaming Layer',
+    shortTitle: 'UDP',
+    description: 'The Python bridge streams the latest mode, pose, velocity, pinch state, and timestamp to Unity at interactive rates with minimal latency.',
     bulletPoints: [
-      'Incremental encoders',
-      'Angular position sensing',
-      'Real-time sampling',
-      'Sub-degree precision'
+      '60-120 Hz transport',
+      'Mode-aware packets',
+      'Quaternion rotation',
+      'Low-latency delivery'
     ],
     phase: 2,
-    icon: 'encoder',
+    icon: 'udp',
     color: 'purple'
   },
   {
-    id: 'p2-microcontroller',
+    id: 'p2-unity-ingest',
     number: 5,
-    title: 'Microcontroller Processing',
-    shortTitle: 'Micro Controller Unit',
-    description: 'Convert raw encoder angles into structured motion data for serial transmission.',
+    title: 'Unity Lock-Free Data Ingestion',
+    shortTitle: 'Ingestion',
+    description: 'Unity receives packets on a background thread, flushes the socket queue, and atomically swaps the newest sample into a double buffer for FixedUpdate.',
     bulletPoints: [
-      'Angle-to-motion conversion',
-      'Real-time processing',
-      'Data packet formatting',
-      'Noise filtering'
+      'Background UDP receive',
+      'Double buffering',
+      'Interlocked.Exchange',
+      'Zero per-frame allocations'
     ],
     phase: 2,
-    icon: 'chip',
+    icon: 'buffer',
     color: 'purple'
   },
   {
-    id: 'p2-serial',
+    id: 'p2-exoskeleton-map',
     number: 6,
-    title: 'Serial Communication',
-    shortTitle: 'Serial Link',
-    description: 'USB/UART serial link transmits motion data from microcontroller to computer.',
+    title: 'Exoskeleton Mapping Layer',
+    shortTitle: 'Exoskeleton',
+    description: 'Incoming fused motion is mapped onto an anatomically aligned exoskeleton rig and then routed either to a virtual scalpel or a thumb-index control hand.',
     bulletPoints: [
-      'USB / UART interface',
-      'Low-latency transfer',
-      'Bi-directional comms',
-      'Error checking'
+      'Joint angle extraction',
+      'IK rig mapping',
+      'Scalpel pose target',
+      'Virtual hand target'
     ],
     phase: 2,
-    icon: 'serial',
-    color: 'pink'
+    icon: 'exoskeleton',
+    color: 'purple'
   },
   {
-    id: 'p2-blendxserial',
+    id: 'p2-physics-engine',
     number: 7,
-    title: 'BlendXSerial Interface',
-    shortTitle: 'BlendXSerial',
-    description: 'Custom interface that maps incoming serial data to the Blender armature for real-time control.',
+    title: 'Physics + Interaction Engine',
+    shortTitle: 'Physics',
+    description: 'Surgical mode activates localized Obi fluid particles near the cortex, while control mode turns thumb and index motion into natural contact, grasp, and resistance interactions.',
     bulletPoints: [
-      'Serial → Blender bridge',
-      'Armature bone mapping',
-      'Coordinate transform',
-      'Latency compensation'
+      'Localized fluid activation',
+      'Surface deformation',
+      'Thumb/index colliders',
+      'Depth-based resistance'
     ],
     phase: 2,
-    icon: 'bridge',
+    icon: 'physics',
     color: 'pink'
   },
   {
-    id: 'p2-virtual-control',
+    id: 'p2-gpu-effects',
     number: 8,
-    title: 'Virtual Manipulator Control',
-    shortTitle: 'Virtual Sync',
-    description: 'Real physical tool movements are mirrored in the 3D virtual surgical environment.',
+    title: 'GPU Bleeding + Surface Reconstruction',
+    shortTitle: 'GPU FX',
+    description: 'When the scalpel intersects tissue, compute shaders write directly into render textures while ObiFluidSurfaceMesher reconstructs a smooth localized surface from particles.',
     bulletPoints: [
-      'Real ↔ virtual sync',
-      'Joint angle mirroring',
-      'Inverse kinematics',
-      'Haptic feedback ready'
+      'Compute shader bleeding',
+      'No CPU readback',
+      'Marching-cubes meshing',
+      'Localized surgical FX'
     ],
     phase: 2,
-    icon: 'sync',
+    icon: 'gpu',
     color: 'pink'
   },
   {
-    id: 'p2-tumor-cutting',
+    id: 'p2-feedback-loop',
     number: 9,
-    title: 'Real-Time Tumor Cutting Simulation',
-    shortTitle: 'Cutting Simulation',
-    description: 'Simulate tumor resection in real time using the synchronized virtual surgical knife.',
+    title: 'User Interaction + Feedback Loop',
+    shortTitle: 'Feedback',
+    description: 'Pinch depth, contact forces, and tool interactions drive resistance feedback to the exoskeleton so motion, perception, and visual response stay tightly coupled.',
     bulletPoints: [
-      'Boolean mesh cutting',
-      'Real-time deformation',
-      'Tissue interaction',
-      'Visual feedback'
+      'Pinch strength mapping',
+      'Force feedback channel',
+      'Mode-aware control',
+      'Low-latency response'
     ],
     phase: 2,
-    icon: 'knife',
-    color: 'cyan'
+    icon: 'feedback',
+    color: 'pink'
   },
   {
-    id: 'p2-surgical-planning',
+    id: 'p2-clinical-sim',
     number: 10,
-    title: 'Pre-Operative Surgical Planning & Practice',
-    shortTitle: 'Surgical Planning',
-    description: 'Surgeons use the simulation for pre-operative planning, approach optimization, and practice.',
+    title: 'Real-Time Clinical Simulation',
+    shortTitle: 'Simulation',
+    description: 'Doctors rehearse safe, immersive, physics-based tumor interaction using natural arm motion, accurate 3D anatomy, and exoskeleton-assisted control.',
     bulletPoints: [
-      'Approach planning',
-      'Risk assessment',
-      'Resection rehearsal',
-      'Outcome prediction'
+      '3D spatial rehearsal',
+      'Safe procedure training',
+      'Tumor relationship analysis',
+      'Immersive practice loop'
     ],
     phase: 2,
-    icon: 'planning',
-    color: 'cyan'
+    icon: 'simulation',
+    color: 'pink'
   }
 ];
 
@@ -339,15 +340,15 @@ export const combinedFlowchartNodes = [
   { id: 'ai-segmentation', label: 'AI Tumor Segmentation', phase: 1 as const },
   { id: '3d-reconstruction', label: '3D Tumor Reconstruction', phase: 1 as const },
   // Phase 2
-  { id: 'export-model', label: 'Export 3D Brain Model', phase: 2 as const },
-  { id: 'load-blender', label: 'Load Model in Blender', phase: 2 as const },
-  { id: 'manipulator', label: '3-DOF Surgical Manipulator', phase: 2 as const },
-  { id: 'encoder-data', label: 'Encoder Data Acquisition', phase: 2 as const },
-  { id: 'mcu-processing', label: 'Microcontroller Processing', phase: 2 as const },
-  { id: 'blendxserial', label: 'BlendXSerial Communication', phase: 2 as const },
-  { id: 'virtual-sync', label: 'Virtual Tool Synchronization', phase: 2 as const },
-  { id: 'tumor-cutting', label: 'Tumor Cutting Simulation', phase: 2 as const },
-  { id: 'surgical-planning', label: 'Surgical Planning', phase: 2 as const },
+  { id: 'export-model', label: 'Unity Scene Initialization', phase: 2 as const },
+  { id: 'load-blender', label: 'Python Tracking (Dual Mode)', phase: 2 as const },
+  { id: 'exoskeleton-hand', label: 'Sensor Fusion (Delayed-State EKF)', phase: 2 as const },
+  { id: 'encoder-data', label: 'UDP Streaming Layer', phase: 2 as const },
+  { id: 'mcu-processing', label: 'Unity Lock-Free UDP Ingestion', phase: 2 as const },
+  { id: 'blendxserial', label: 'Exoskeleton Mapping Layer', phase: 2 as const },
+  { id: 'virtual-sync', label: 'Physics + Interaction Engine', phase: 2 as const },
+  { id: 'tumor-cutting', label: 'GPU Bleeding + Surface Reconstruction', phase: 2 as const },
+  { id: 'surgical-planning', label: 'Feedback Loop + Clinical Simulation', phase: 2 as const },
 ];
 
 // ===== Animation Configurations =====
