@@ -145,6 +145,22 @@ export const InteractiveExoskeletonHand = memo(function InteractiveExoskeletonHa
     () => new THREE.BufferGeometry().setFromPoints(returnCurve.getPoints(80)),
     [returnCurve]
   );
+  const commLineMaterial = useMemo(
+    () => new THREE.LineBasicMaterial({ color: '#00d4ff', transparent: true, opacity: 0.45 }),
+    []
+  );
+  const returnLineMaterial = useMemo(
+    () => new THREE.LineBasicMaterial({ color: '#c084fc', transparent: true, opacity: 0.35 }),
+    []
+  );
+  const commLineObject = useMemo(
+    () => new THREE.Line(forwardGeometry, commLineMaterial),
+    [forwardGeometry, commLineMaterial]
+  );
+  const returnLineObject = useMemo(
+    () => new THREE.Line(returnGeometry, returnLineMaterial),
+    [returnGeometry, returnLineMaterial]
+  );
 
   useFrame((state, delta) => {
     const t = state.clock.getElapsedTime();
@@ -183,8 +199,8 @@ export const InteractiveExoskeletonHand = memo(function InteractiveExoskeletonHa
     }
 
     if (computerRef.current) {
-      computerRef.rotation.y = 0.14 + Math.sin(t * 0.24) * 0.07;
-      computerRef.rotation.x = Math.sin(t * 0.19) * 0.03;
+      computerRef.current.rotation.y = 0.14 + Math.sin(t * 0.24) * 0.07;
+      computerRef.current.rotation.x = Math.sin(t * 0.19) * 0.03;
     }
 
     if (screenRef.current) {
@@ -336,12 +352,18 @@ export const InteractiveExoskeletonHand = memo(function InteractiveExoskeletonHa
         </mesh>
       </group>
 
-      <line ref={commLineRef} geometry={forwardGeometry}>
-        <lineBasicMaterial color="#00d4ff" transparent opacity={0.45} />
-      </line>
-      <line ref={returnLineRef} geometry={returnGeometry}>
-        <lineBasicMaterial color="#c084fc" transparent opacity={0.35} />
-      </line>
+      <primitive
+        object={commLineObject}
+        ref={(node: THREE.Object3D | null) => {
+          commLineRef.current = node as THREE.Line | null;
+        }}
+      />
+      <primitive
+        object={returnLineObject}
+        ref={(node: THREE.Object3D | null) => {
+          returnLineRef.current = node as THREE.Line | null;
+        }}
+      />
 
       {Array.from({ length: 6 }).map((_, idx) => (
         <mesh
